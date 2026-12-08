@@ -1,10 +1,10 @@
-# DevOps practice labs / Учебные проекты DevOps
+# DevOps Demo Project / Демонстрационный проект DevOps
 
 [English](#english) · [Русский](#русский)
 
 ## English
 
-Four small, AI-assisted learning demos based on Netology coursework in Linux administration, Bash, monitoring, automation and relational databases. Each lab has an observable outcome. All data is synthetic.
+Two Apache instances serve the same site behind NGINX. A Bash script stops one instance, checks that the other continues serving the site, and brings the first one back online. A separate script restores a SQLite database from backup and checks the recovered records against the original data.
 
 | Lab | Scenario | How to verify |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The HTTP probe checks the response body as well as the HTTP status. A server ret
 
 ## Русский
 
-Четыре учебных проекта, подготовленных с помощью ИИ по материалам курсов Нетологии по администрированию Linux, Bash, мониторингу, автоматизации и реляционным базам данных. Во всех примерах используются тестовые данные.
+Два экземпляра Apache обслуживают один сайт за балансировщиком NGINX. Bash-скрипт останавливает один из них, проверяет доступность сайта через второй и возвращает первый в работу. Отдельный сценарий восстанавливает базу SQLite из резервной копии и сверяет записи с исходными данными.
 
 | Проект | Задача | Как проверить результат |
 | --- | --- | --- |
