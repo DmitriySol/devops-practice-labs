@@ -1,0 +1,42 @@
+name: Verify practice labs
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Verify SQLite backup and recovery
+        run: python3 data/restore_lab.py
+
+      - name: Start the web stack
+        run: docker compose -f web/compose.yaml up -d
+
+      - name: Wait for the HTTP health check
+        run: |
+          for attempt in {1..15}; do
+            if bash monitor/check.sh; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+
+      - name: Verify that the monitor detects a missing page
+        run: |
+          if bash monitor/check.sh http://127.0.0.1:8080/missing; then
+            echo "The monitor accepted a missing page"
+            exit 1
+          fi
+
+      - name: Verify Apache failover and recovery
+        run: bash monitor/failover.sh
+
+      - name: Stop the web stack
+        if: always()
+        run: docker compose -f web/compose.yaml down
